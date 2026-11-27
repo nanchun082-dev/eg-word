@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五年級英語拼字每日5單字・任務式集點大挑戰（圖文音標版）</title>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=H6mRFwDA68t8copugIj-CTIqlyTTmoR1xHOSyEXQCY6vAai-3k_xG4iyTgsE2w6R67YPq3YVL9LfVgRZ6NjaSzwb542s2kGgxDWs3JzsGQDKcH8KpjYElZ1lVh2vs6h2k-f_-wUWrqXcWBWyvR8vUeAlDTLO7l0TSBRlvSMODKiQiBdMb7BOhjbETQUsKEO9-5IKrgaa0n-iWy-TbM7t-EHHgeVkkIWhmgGM3TOV6X7ceCRN8DuFVRoOSIwHNeiRQ83nnBPg9RjdZmXcMkTa16ruyhhM_c-r-HVApIHlZV85m60n4F71MQ2IgVmwFJGUqX5GKfm4sKUqT6qG_eBpj3aZKuJgqC7PSeK0RYz1scY" charset="UTF-8"></script><style>
+  :root {
+    --bg-cream: #fcfaf2;
+    --card-yellow: #fef5cf;
+    --border-yellow: #e8d58b;
+    --accent-teal: #1b8a99;
+    --accent-orange: #e67e22;
+    --accent-purple: #6c5ce7;
+    --accent-blue: #1565c0;
+    --accent-red: #c62828;
+    --text-dark: #2c2a29;
+    --text-muted: #5a5652;
+    --white: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    padding: 24px 16px 60px;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  /* 頂部標題區 */
+  header {
+    text-align: center;
+    padding: 26px 20px;
+    background: var(--white);
+    border-radius: 16px;
+    border: 2px solid #ece6d5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    margin-bottom: 24px;
+  }
+
+  header .badge {
+    display: inline-block;
+    background: var(--accent-teal);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  header h1 {
+    font-size: 1.85rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  header .secret {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  header .secret span {
+    color: var(--accent-teal);
+    font-weight: 800;
+  }
+
+  /* 任務關卡選擇列 */
+  .mission-nav {
+    background: var(--white);
+    border: 1.5px solid #e6dfd1;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+  }
+
+  .mission-nav-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent-teal);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .day-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .day-pill {
+    background: #f4f6f7;
+    border: 2px solid #cfd8dc;
+    color: #37474f;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .day-pill:hover {
+    border-color: var(--accent-teal);
+    background: #e0f7fa;
+  }
+
+  .day-pill.active {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(27, 138, 153, 0.3);
+  }
+
+  .day-pill.completed {
+    border-color: #f39c12;
+    background: #fff8e1;
+    color: #b9580c;
+  }
+
+  .day-pill.active.completed {
+    background: var(--accent-teal);
+    border-color: #f39c12;
+    color: #ffffff;
+  }
+
+  /* 雙欄版面配置 */
+  .board-grid {
+    display: grid;
+    grid-template-columns: 1.48fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    .board-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* 筆記區塊卡片 */
+  .note-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 24px;
+    border: 1.5px solid #e6dfd1;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    margin-bottom: 22px;
+  }
+
+  .note-card h2 {
+    font-size: 1.28rem;
+    color: var(--accent-teal);
+    border-bottom: 2px dashed #d8d0c0;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topic-chip {
+    font-size: 0.85rem;
+    background: #e0f7fa;
+    color: #006064;
+    padding: 3px 11px;
+    border-radius: 12px;
+    font-weight: 800;
+  }
+
+  /* 單字圖案＋音標閃卡區 */
+  .word-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .word-flashcard {
+    background: #f8fbfc;
+    border: 1.5px solid #cbe4ea;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .word-flashcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(27, 138, 153, 0.12);
+    border-color: var(--accent-teal);
+  }
+
+  .word-art-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    border: 2px solid rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    flex-shrink: 0;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.18s;
+    user-select: none;
+  }
+
+  .word-art-box:hover {
+    transform: scale(1.08) rotate(-3deg);
+  }
+
+  .word-info-col {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .word-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .word-main {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .word-num {
+    background: var(--accent-teal);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .word-en {
+    font-family: "Segoe UI", "Arial", sans-serif;
+    font-size: 1.42rem;
+    font-weight: 800;
+    color: #0d47a1;
+    letter-spacing: 0.5px;
+  }
+
+  .word-ipa {
+    font-family: "Lucida Sans Unicode", "Arial Unicode MS", "Segoe UI", sans-serif;
+    font-size: 1rem;
+    color: #c62828;
+    background: #ffebee;
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  .word-zh {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #2c2a29;
+  }
+
+  .word-tip {
+    font-size: 0.88rem;
+    color: #5a5652;
+    margin-top: 4px;
+  }
+
+  .speak-btn {
+    background: #ffffff;
+    border: 1.5px solid var(--accent-teal);
+    color: var(--accent-teal);
+    padding: 5px 12px;
+    border-radius: 18px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .speak-btn:hover {
+    background: var(--accent-teal);
+    color: #ffffff;
+  }
+
+  /* 重點便利貼卡片 */
+  .sticky-card {
+    background: var(--card-yellow);
+    border: 2px solid var(--border-yellow);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(180, 150, 50, 0.08);
+  }
+
+  .sticky-card h3 {
+    font-size: 1.18rem;
+    color: #5c4b14;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid rgba(92, 75, 20, 0.2);
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* 集點卡星星網格 */
+  .stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .stamp-cell {
+    background: #ffffff;
+    border: 2px dashed #d4b85c;
+    border-radius: 10px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .stamp-cell.earned {
+    background: #fff3cd;
+    border: 2px solid #f39c12;
+    box-shadow: 0 2px 6px rgba(243, 156, 18, 0.25);
+  }
+
+  .stamp-day {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #7f6000;
+    display: block;
+  }
+
+  .stamp-icon {
+    font-size: 1.3rem;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .progress-bar-wrap {
+    background: #efe2b2;
+    border-radius: 12px;
+    height: 14px;
+    overflow: hidden;
+    margin: 10px 0 6px;
+  }
+
+  .progress-bar-fill {
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* 互動任務闖關區 */
+  .interactive-zone {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .interactive-zone {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .fill-box {
+    background: var(--white);
+    border: 2.5px solid var(--accent-orange);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(230, 126, 34, 0.08);
+  }
+
+  .quiz-box {
+    background: var(--white);
+    border: 2.5px solid var(--accent-teal);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(27, 138, 153, 0.08);
+  }
+
+  .fill-box h2 {
+    color: var(--accent-orange);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+  }
+
+  .quiz-box h2 {
+    color: var(--accent-teal);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+
+  .spell-task-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #fffaf3;
+    border: 1.5px solid #f5cba7;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .spell-prompt {
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .spell-mini-icon {
+    font-size: 1.35rem;
+  }
+
+  .spell-ipa-hint {
+    font-family: "Lucida Sans Unicode", "Segoe UI", sans-serif;
+    color: #c62828;
+    font-size: 0.9rem;
+  }
+
+  .blank-input {
+    width: 155px;
+    padding: 5px 10px;
+    font-size: 1.05rem;
+    font-family: "Segoe UI", sans-serif;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text-dark);
+    transition: all 0.2s;
+  }
+
+  .blank-input:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.18);
+  }
+
+  .blank-input.is-correct {
+    border-color: #28a745;
+    background: #d4edda;
+    color: #155724;
+  }
+
+  .blank-input.is-wrong {
+    border-color: #dc3545;
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .submit-btn {
+    background: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+
+  .submit-btn:hover {
+    background: #d35400;
+  }
+
+  .hint-ans-btn {
+    background: #f3e5f5;
+    color: #6a1b9a;
+    border: 1.5px solid #ce93d8;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .reset-btn {
+    background: #ecf0f1;
+    color: #2c3e50;
+    border: 1px solid #bdc3c7;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .score-banner {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: none;
+  }
+
+  /* 選擇題樣式 */
+  .quiz-item {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .quiz-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .quiz-btn {
+    background: #f4f6f7;
+    border: 1.5px solid #cfd8dc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .quiz-btn:hover {
+    background: #e1f2f5;
+    border-color: var(--accent-teal);
+  }
+
+  .quiz-btn.correct {
+    background: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+    font-weight: 700;
+  }
+
+  .quiz-btn.wrong {
+    background: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+  }
+
+  .feedback {
+    margin-top: 5px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">五年級英語拼字參考單字・圖文音標集點大挑戰</div>
+    <h1>🌟 單字冒險島：每天 5 個單字集星任務（Day 1 ～ Day 14）</h1>
+    <p class="secret">闖關秘訣：<span>看圖案聯想 → 念音標拼讀 → 點喇叭跟讀 🔊 → 完成每日任務收集 14 顆金星！</span></p>
+  </header>
+
+  <!-- 14 天任務關卡選擇列 -->
+  <nav class="mission-nav">
+    <div class="mission-nav-title">
+      <span>🗺️ 選擇今天的挑戰關卡（共 14 天・精選 70 個核心必考單字）：</span>
+      <span id="navStatusText" style="color:#e67e22;">目前進度：已收集 0 / 14 顆任務星 ⭐</span>
+    </div>
+    <div class="day-pills" id="dayPills"></div>
+  </nav>
+
+  <div class="board-grid">
+    <!-- 左欄：今日 5 單字圖文音標視覺閃卡 -->
+    <div>
+      <section class="note-card">
+        <h2>
+          <span id="missionTitle">📅 Day 1 任務單字卡（5 個精選單字）</span>
+          <span class="topic-chip" id="missionTopic">人物與稱謂</span>
+        </h2>
+        <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.92rem; color:#5a5652;">💡 點擊左邊<strong>彩色圖案框</strong>或<strong>「🔊 發音」</strong>都能聽念法！</span>
+          <button class="speak-btn" onclick="speakAllFive()">🔊 連續朗讀今日 5 個單字</button>
+        </div>
+
+        <div class="word-cards-list" id="wordCardsList"></div>
+      </section>
+    </div>
+
+    <!-- 右欄：任務集點卡 & 音標速記小秘訣 -->
+    <div>
+      <aside class="sticky-card">
+        <h3>
+          <span>🏆 我的單字探險集點卡</span>
+          <span id="starCountBadge" style="font-size:0.95rem; color:#d35400;">0 / 14 ⭐</span>
+        </h3>
+        <p style="font-size:0.9rem; color:#5c4b14;">完成左下方「拼字任務」全對，自動蓋上過關金星章！（進度會自動儲存在瀏覽器中）</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="stamp-grid" id="stampGrid"></div>
+        <div style="text-align:right; margin-top:8px;">
+          <button onclick="resetAllStamps()" style="background:none; border:none; color:#8d6e63; font-size:0.8rem; text-decoration:underline; cursor:pointer;">重設集點紀錄</button>
+        </div>
+      </aside>
+
+      <aside class="sticky-card" style="background: #eef8fa; border-color: #90caf9;">
+        <h3 style="color: #0d47a1;">🔤 圖像＋音標拼字 3 招</h3>
+        <ul style="padding-left: 18px; font-size: 0.94rem; color:#1e3a5f;">
+          <li><strong>第一招「看圖想畫面」：</strong>先看左邊的可愛圖案記住意思，再看紅色音標切音節（如 <code style="background:#fff;padding:1px 4px;border-radius:4px;">beau-ti-ful</code>）。</li>
+          <li><strong>第二招「抓不發音字母」：</strong>看到 <code style="background:#fff;padding:1px 4px;border-radius:4px;">knee /ni/</code>（k 不發音）、<code style="background:#fff;padding:1px 4px;border-radius:4px;">honest /ˈɑnɪst/</code>（h 不發音）特別畫圈圈！</li>
+          <li><strong>第三招「大寫檢查」：</strong>星期（<code style="background:#fff;padding:1px 4px;border-radius:4px;">Wednesday</code>）、月份（<code style="background:#fff;padding:1px 4px;border-radius:4px;">February</code>）第一個字母一定要大寫！</li>
+        </ul>
+      </aside>
+
+      <aside class="sticky-card" style="background: #f5f0ff; border-color: #b39ddb;">
+        <h3 style="color: #4527a0;">🎁 集點獎勵兌換區（家長可自訂）</h3>
+        <ul style="padding-left: 18px; font-size: 0.94rem; color:#311b92; line-height:1.8;">
+          <li>⭐ <strong>集滿 3 顆星：</strong>獲得「小小拼字王」稱號＋小點心 1 份</li>
+          <li>⭐⭐ <strong>集滿 7 顆星：</strong>獲得 20 分鐘自由遊戲／看卡通時間</li>
+          <li>👑 <strong>集滿 14 顆星：</strong>完成全部 70 個核心單字，兌換終極大獎！</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 底部互動任務區：左邊 5 題看圖與音標拼寫填空、右邊 3 題看圖與音標快問快答 -->
+  <div class="interactive-zone">
+    <!-- 任務關卡一：看圖案、中文與音標拼寫單字 -->
+    <section class="fill-box">
+      <h2>✏️ 集點任務 A：看圖案與音標拼出今日 5 單字</h2>
+      <p style="font-size:0.92rem; color:#5a5652; margin-bottom:14px;">全部 5 題拼對並按下「送出批改」，就能立刻點亮今天的任務金星 ⭐！</p>
+
+      <div id="spellTasksContainer"></div>
+
+      <div class="action-row">
+        <button class="submit-btn" onclick="gradeDailySpelling()">✅ 送出批改・領取今日星星</button>
+        <button class="hint-ans-btn" onclick="peekDailyAnswers()">👀 偷看今日拼法</button>
+        <button class="reset-btn" onclick="clearDailyInputs()">🔄 清空重寫</button>
+      </div>
+      <div id="dailyScoreBanner" class="score-banner"></div>
+    </section>
+
+    <!-- 任務關卡二：看圖與音標快問快答 -->
+    <section class="quiz-box">
+      <h2>🎯 集點任務 B：看圖與音標快問快答</h2>
+      <div id="dailyQuizContainer"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const MISSIONS = [{"day": 1, "topic": "人物與稱謂 (People)", "badge": "🌱 初心冒險者", "words": [{"en": "neighbor", "ipa": "/ˈnebɚ/", "zh": "鄰居", "icon": "🏘️", "bg": "#e3f2fd", "tip": "neigh + bor，住在隔壁的好夥伴"}, {"en": "prince", "ipa": "/prɪns/", "zh": "王子", "icon": "🤴", "bg": "#fff3e0", "tip": "c 發 /s/ 的音，字尾 e 不發音"}, {"en": "princess", "ipa": "/ˈprɪnsɛs/", "zh": "公主", "icon": "👸", "bg": "#fce4ec", "tip": "prince + ess 變成女生公主"}, {"en": "stranger", "ipa": "/ˈstrendʒɚ/", "zh": "陌生人", "icon": "🕵️", "bg": "#ede7f6", "tip": "strange（奇怪的）+ r"}, {"en": "teenager", "ipa": "/ˈtinˌedʒɚ/", "zh": "青少年", "icon": "🧑‍🎓", "bg": "#e8f5e9", "tip": "teen（13~19歲）+ ager"}]}, {"day": 2, "topic": "個性與外觀特質 (Characteristics)", "badge": "✨ 觀察小偵探", "words": [{"en": "beautiful", "ipa": "/ˈbjutəfəl/", "zh": "漂亮的", "icon": "🌸", "bg": "#fce4ec", "tip": "beau + ti + ful，注意前三個母音 eau"}, {"en": "handsome", "ipa": "/ˈhænsəm/", "zh": "英俊的", "icon": "🤵", "bg": "#e3f2fd", "tip": "hand + some，d 不發音喔！"}, {"en": "friendly", "ipa": "/ˈfrɛndlɪ/", "zh": "友善的", "icon": "🤝", "bg": "#fff8e1", "tip": "friend（朋友）+ ly"}, {"en": "honest", "ipa": "/ˈɑnɪst/", "zh": "誠實的", "icon": "😇", "bg": "#e0f7fa", "tip": "開頭 h 不發音，直接念 /ɑ/"}, {"en": "polite", "ipa": "/pəˈlaɪt/", "zh": "有禮貌的", "icon": "🙇", "bg": "#f3e5f5", "tip": "po + lite，i 發長音 /aɪ/"}]}, {"day": 3, "topic": "情緒與感受 (Feelings)", "badge": "💖 心情讀心師", "words": [{"en": "excited", "ipa": "/ɪkˈsaɪtɪd/", "zh": "感到興奮的", "icon": "🤩", "bg": "#fff3e0", "tip": "形容「人」感到興奮，字尾 -ed"}, {"en": "exciting", "ipa": "/ɪkˈsaɪtɪŋ/", "zh": "令人興奮的", "icon": "🎢", "bg": "#ffebee", "tip": "形容「事物」很刺激，字尾 -ing"}, {"en": "bored", "ipa": "/bɔrd/", "zh": "感到無聊的", "icon": "🥱", "bg": "#eceff1", "tip": "形容「人」覺得無聊"}, {"en": "lonely", "ipa": "/ˈlonlɪ/", "zh": "寂寞的", "icon": "🥺", "bg": "#e8eaf6", "tip": "lone（單獨）+ ly"}, {"en": "proud", "ipa": "/praʊd/", "zh": "感到光榮的；驕傲的", "icon": "🏅", "bg": "#fffde7", "tip": "ou 發 /aʊ/ 的音"}]}, {"day": 4, "topic": "身體部位 (Parts of Body)", "badge": "🦴 身體小博士", "words": [{"en": "shoulder", "ipa": "/ˈʃoldɚ/", "zh": "肩膀", "icon": "💪", "bg": "#fff3e0", "tip": "shoul + der，ou 發 /o/"}, {"en": "throat", "ipa": "/θrot/", "zh": "喉嚨", "icon": "🗣️", "bg": "#ffebee", "tip": "th 咬舌音，oa 發長音 /o/"}, {"en": "stomach", "ipa": "/ˈstʌmək/", "zh": "胃；肚子", "icon": "🫃", "bg": "#e8f5e9", "tip": "字尾 ch 在這裡發 /k/ 的音！"}, {"en": "finger", "ipa": "/ˈfɪŋgɚ/", "zh": "手指", "icon": "☝️", "bg": "#e3f2fd", "tip": "fin + ger，ng 發鼻音"}, {"en": "knee", "ipa": "/ni/", "zh": "膝蓋", "icon": "🦵", "bg": "#f3e5f5", "tip": "開頭 k 不發音，直接念 /ni/"}]}, {"day": 5, "topic": "健康與生病 (Health)", "badge": "🩺 守護小天使", "words": [{"en": "healthy", "ipa": "/ˈhɛlθɪ/", "zh": "健康的", "icon": "🥗", "bg": "#e8f5e9", "tip": "health（健康）+ y"}, {"en": "headache", "ipa": "/ˈhɛdˌek/", "zh": "頭痛", "icon": "🤕", "bg": "#ffebee", "tip": "head（頭）+ ache（疼痛）"}, {"en": "fever", "ipa": "/ˈfivɚ/", "zh": "發燒", "icon": "🤒", "bg": "#fff3e0", "tip": "fe + ver，e 發長音 /i/"}, {"en": "medicine", "ipa": "/ˈmɛdəsɪn/", "zh": "藥", "icon": "💊", "bg": "#e0f7fa", "tip": "me + di + cine，c 發 /s/"}, {"en": "comfortable", "ipa": "/ˈkʌmfɚtəbəl/", "zh": "舒服的", "icon": "🛋️", "bg": "#ede7f6", "tip": "comfort + able"}]}, {"day": 6, "topic": "數字與序數 (Numbers)", "badge": "🔢 數學小達人", "words": [{"en": "thirteen", "ipa": "/ˈθɝˈtin/", "zh": "十三", "icon": "1️⃣3️⃣", "bg": "#e3f2fd", "tip": "thir + teen（十幾字尾都是 teen）"}, {"en": "fourteen", "ipa": "/ˈfɔrˈtin/", "zh": "十四", "icon": "1️⃣4️⃣", "bg": "#e0f2f1", "tip": "four + teen"}, {"en": "twenty", "ipa": "/ˈtwɛntɪ/", "zh": "二十", "icon": "2️⃣0️⃣", "bg": "#fff8e1", "tip": "twen + ty（幾十字尾都是 ty）"}, {"en": "hundred", "ipa": "/ˈhʌndrəd/", "zh": "一百", "icon": "💯", "bg": "#ffebee", "tip": "hun + dred"}, {"en": "thousand", "ipa": "/ˈθaʊzənd/", "zh": "一千", "icon": "🔢", "bg": "#f3e5f5", "tip": "thou + sand，ou 發 /aʊ/"}]}, {"day": 7, "topic": "時間與季節 (Time & Seasons)", "badge": "⏳ 時光旅人", "words": [{"en": "Wednesday", "ipa": "/ˈwɛnzde/", "zh": "星期三", "icon": "📅", "bg": "#e3f2fd", "tip": "Wed + nes + day，字首大寫"}, {"en": "February", "ipa": "/ˈfɛbrʊˌɛrɪ/", "zh": "二月", "icon": "🧧", "bg": "#ffebee", "tip": "Feb + ru + ary，別漏掉第一個 r"}, {"en": "autumn", "ipa": "/ˈɔtəm/", "zh": "秋季（= fall）", "icon": "🍁", "bg": "#fff3e0", "tip": "au 發 /ɔ/，字尾 n 不發音"}, {"en": "afternoon", "ipa": "/ˌæftɚˈnun/", "zh": "下午", "icon": "🌤️", "bg": "#fffde7", "tip": "after（在…之後）+ noon（中午）"}, {"en": "weekend", "ipa": "/ˈwikˌɛnd/", "zh": "周末", "icon": "🎡", "bg": "#e8f5e9", "tip": "week（週）+ end（結束）"}]}, {"day": 8, "topic": "金錢與購物 (Money)", "badge": "💰 理財小掌櫃", "words": [{"en": "cheap", "ipa": "/tʃip/", "zh": "便宜的", "icon": "🏷️", "bg": "#e8f5e9", "tip": "ch 發 /tʃ/，ea 發長音 /i/"}, {"en": "expensive", "ipa": "/ɪkˈspɛnsɪv/", "zh": "貴的", "icon": "💎", "bg": "#e3f2fd", "tip": "ex + pen + sive"}, {"en": "borrow", "ipa": "/ˈbɑro/", "zh": "借（進來）", "icon": "🤲", "bg": "#fff8e1", "tip": "bor + row，ow 發 /o/"}, {"en": "price", "ipa": "/praɪs/", "zh": "價錢", "icon": "💲", "bg": "#fce4ec", "tip": "i 發長音 /aɪ/，c 發 /s/"}, {"en": "spend", "ipa": "/spɛnd/", "zh": "花費（金錢或時間）", "icon": "🛍️", "bg": "#f3e5f5", "tip": "sp + end"}]}, {"day": 9, "topic": "美味食物與蔬果 (Food & Fruit)", "badge": "🍔 美食評論家", "words": [{"en": "strawberry", "ipa": "/ˈstrɔˌbɛrɪ/", "zh": "草莓", "icon": "🍓", "bg": "#ffebee", "tip": "straw（吸管/稻草）+ berry（莓果）"}, {"en": "watermelon", "ipa": "/ˈwɔtɚˌmɛlən/", "zh": "西瓜", "icon": "🍉", "bg": "#e8f5e9", "tip": "water（水）+ melon（瓜）"}, {"en": "sandwich", "ipa": "/ˈsændwɪtʃ/", "zh": "三明治", "icon": "🥪", "bg": "#fff8e1", "tip": "sand + wich，d 輕讀"}, {"en": "spaghetti", "ipa": "/spəˈgɛtɪ/", "zh": "義大利麵條", "icon": "🍝", "bg": "#fff3e0", "tip": "spa + ghet + ti，gh 發 /g/"}, {"en": "breakfast", "ipa": "/ˈbrɛkfəst/", "zh": "早餐", "icon": "🥞", "bg": "#fce4ec", "tip": "break + fast，ea 在這裡發短音 /ɛ/"}]}, {"day": 10, "topic": "餐具與衣物配件 (Tableware & Clothes)", "badge": "👕 時尚造型師", "words": [{"en": "chopsticks", "ipa": "/ˈtʃɑpˌstɪks/", "zh": "筷子", "icon": "🥢", "bg": "#fff3e0", "tip": "chop + sticks（兩根棍子所以加 s）"}, {"en": "sweater", "ipa": "/ˈswɛtɚ/", "zh": "毛衣", "icon": "🧶", "bg": "#fce4ec", "tip": "sweat + er，ea 發短音 /ɛ/"}, {"en": "umbrella", "ipa": "/ʌmˈbrɛlə/", "zh": "雨傘", "icon": "☂️", "bg": "#ede7f6", "tip": "um + brel + la，開頭 u 發 /ʌ/"}, {"en": "jacket", "ipa": "/ˈdʒækɪt/", "zh": "夾克", "icon": "🧥", "bg": "#e3f2fd", "tip": "ja + cket"}, {"en": "uniform", "ipa": "/ˈjunəˌfɔrm/", "zh": "制服", "icon": "🎽", "bg": "#e0f7fa", "tip": "uni（統一）+ form（樣式）"}]}, {"day": 11, "topic": "運動與才藝興趣 (Sports & Hobbies)", "badge": "🏆 運動全能王", "words": [{"en": "badminton", "ipa": "/ˈbædmɪntən/", "zh": "羽毛球", "icon": "🏸", "bg": "#e8f5e9", "tip": "bad + min + ton"}, {"en": "basketball", "ipa": "/ˈbæskɪtˌbɔl/", "zh": "籃球", "icon": "🏀", "bg": "#fff3e0", "tip": "basket（籃子）+ ball（球）"}, {"en": "picnic", "ipa": "/ˈpɪknɪk/", "zh": "野餐", "icon": "🧺", "bg": "#fffde7", "tip": "pic + nic，兩個 c 都發 /k/"}, {"en": "violin", "ipa": "/ˌvaɪəˈlɪn/", "zh": "小提琴", "icon": "🎻", "bg": "#fce4ec", "tip": "vi + o + lin"}, {"en": "exercise", "ipa": "/ˈɛksɚˌsaɪz/", "zh": "運動；練習", "icon": "🏃", "bg": "#e3f2fd", "tip": "ex + er + cise"}]}, {"day": 12, "topic": "居家環境與家電 (Houses & Home)", "badge": "🏡 居家建築師", "words": [{"en": "kitchen", "ipa": "/ˈkɪtʃɪn/", "zh": "廚房", "icon": "🍳", "bg": "#fff3e0", "tip": "kit + chen，ch 發 /tʃ/"}, {"en": "bathroom", "ipa": "/ˈbæθˌrum/", "zh": "浴室", "icon": "🛁", "bg": "#e0f7fa", "tip": "bath（洗澡）+ room（房間）"}, {"en": "balcony", "ipa": "/ˈbælkənɪ/", "zh": "陽臺", "icon": "🪴", "bg": "#e8f5e9", "tip": "bal + co + ny"}, {"en": "refrigerator", "ipa": "/rɪˈfrɪdʒəˌretɚ/", "zh": "電冰箱", "icon": "🧊", "bg": "#e3f2fd", "tip": "re + fri + ge + ra + tor"}, {"en": "blanket", "ipa": "/ˈblæŋkɪt/", "zh": "毯子", "icon": "🛏️", "bg": "#f3e5f5", "tip": "blan + ket"}]}, {"day": 13, "topic": "學校生活與地點 (School & Places)", "badge": "🏫 校園知識王", "words": [{"en": "library", "ipa": "/ˈlaɪˌbrɛrɪ/", "zh": "圖書館", "icon": "📚", "bg": "#fff8e1", "tip": "li + brar + y，注意兩個 r"}, {"en": "dictionary", "ipa": "/ˈdɪkʃənˌɛrɪ/", "zh": "字典", "icon": "📖", "bg": "#e3f2fd", "tip": "dic + tion + ary"}, {"en": "science", "ipa": "/ˈsaɪəns/", "zh": "科學", "icon": "🔬", "bg": "#e0f2f1", "tip": "sci + ence，c 不發音"}, {"en": "museum", "ipa": "/mjuˈzɪəm/", "zh": "博物館", "icon": "🏛️", "bg": "#ede7f6", "tip": "mu + se + um"}, {"en": "restaurant", "ipa": "/ˈrɛstərənt/", "zh": "餐廳", "icon": "🍽️", "bg": "#ffebee", "tip": "res + tau + rant"}]}, {"day": 14, "topic": "交通職業與天氣自然 (World & Nature)", "badge": "🌟 單字大滿貫大師", "words": [{"en": "bicycle", "ipa": "/ˈbaɪsɪkəl/", "zh": "腳踏車（= bike）", "icon": "🚲", "bg": "#e8f5e9", "tip": "bi（兩個）+ cycle（輪子）"}, {"en": "engineer", "ipa": "/ˌɛndʒəˈnɪr/", "zh": "工程師", "icon": "👷", "bg": "#fff3e0", "tip": "en + gi + neer"}, {"en": "typhoon", "ipa": "/taɪˈfun/", "zh": "颱風", "icon": "🌀", "bg": "#e3f2fd", "tip": "ty + phoon，ph 發 /f/"}, {"en": "rainbow", "ipa": "/ˈrenˌbo/", "zh": "彩虹", "icon": "🌈", "bg": "#fce4ec", "tip": "rain（雨）+ bow（弓）"}, {"en": "earth", "ipa": "/ɝθ/", "zh": "地球；土地", "icon": "🌍", "bg": "#e0f7fa", "tip": "ear + th，th 輕聲咬舌"}]}];
+  let currentDay = 1;
+  let earnedDays = JSON.parse(localStorage.getItem('grade5_vocab_stars_v1') || '[]');
+
+  function saveStars() {
+    localStorage.setItem('grade5_vocab_stars_v1', JSON.stringify(earnedDays));
+  }
+
+  function speakText(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function speakAllFive() {
+    const mission = MISSIONS.find(m => m.day === currentDay);
+    if (!mission) return;
+    const text = mission.words.map(w => w.en).join('. ... ');
+    speakText(text);
+  }
+
+  function renderNavAndStamps() {
+    const pillsEl = document.getElementById('dayPills');
+    const gridEl = document.getElementById('stampGrid');
+    pillsEl.innerHTML = '';
+    gridEl.innerHTML = '';
+
+    MISSIONS.forEach(m => {
+      const isDone = earnedDays.includes(m.day);
+      const isActive = m.day === currentDay;
+
+      // 頂部關卡按鈕
+      const btn = document.createElement('button');
+      btn.className = 'day-pill' + (isActive ? ' active' : '') + (isDone ? ' completed' : '');
+      btn.innerHTML = `Day ${m.day} ${isDone ? '⭐' : ''}`;
+      btn.onclick = () => selectDay(m.day);
+      pillsEl.appendChild(btn);
+
+      // 右側集點卡格子
+      const cell = document.createElement('div');
+      cell.className = 'stamp-cell' + (isDone ? ' earned' : '');
+      cell.title = `Day ${m.day}: ${m.topic}`;
+      cell.onclick = () => selectDay(m.day);
+      cell.innerHTML = `<span class="stamp-day">D${m.day}</span><span class="stamp-icon">${isDone ? '⭐' : '☆'}</span>`;
+      gridEl.appendChild(cell);
+    });
+
+    const count = earnedDays.length;
+    document.getElementById('navStatusText').textContent = `目前進度：已收集 ${count} / 14 顆任務星 ⭐`;
+    document.getElementById('starCountBadge').textContent = `${count} / 14 ⭐`;
+    document.getElementById('progressBarFill').style.width = `${(count / 14) * 100}%`;
+  }
+
+  function selectDay(dayNum) {
+    currentDay = dayNum;
+    const mission = MISSIONS.find(m => m.day === dayNum);
+    if (!mission) return;
+
+    document.getElementById('missionTitle').textContent = `📅 Day ${mission.day} 任務單字卡（${mission.badge}）`;
+    document.getElementById('missionTopic').textContent = mission.topic;
+
+    // 渲染左欄 5 張單字圖文音標閃卡
+    const listEl = document.getElementById('wordCardsList');
+    listEl.innerHTML = '';
+    mission.words.forEach((w, idx) => {
+      const escapedWord = w.en.replace(/'/g, "\'");
+      const card = document.createElement('div');
+      card.className = 'word-flashcard';
+      card.innerHTML = `
+        <div class="word-art-box" style="background:${w.bg};" onclick="speakText('${escapedWord}')" title="點圖案聽發音">${w.icon}</div>
+        <div class="word-info-col">
+          <div class="word-top-row">
+            <div class="word-main">
+              <span class="word-num">${idx + 1}</span>
+              <span class="word-en">${w.en}</span>
+              <span class="word-ipa">${w.ipa}</span>
+              <span class="word-zh">${w.zh}</span>
+            </div>
+            <button class="speak-btn" onclick="speakText('${escapedWord}')">🔊 發音</button>
+          </div>
+          <div class="word-tip">💡 記憶小撇步：${w.tip}</div>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
+
+    // 渲染任務 A：看圖案、中文與音標拼寫單字
+    const spellEl = document.getElementById('spellTasksContainer');
+    spellEl.innerHTML = '';
+    mission.words.forEach((w, idx) => {
+      const escapedWord = w.en.replace(/'/g, "\'");
+      const row = document.createElement('div');
+      row.className = 'spell-task-row';
+      row.innerHTML = `
+        <div class="spell-prompt">
+          <span>${idx + 1}.</span>
+          <span class="spell-mini-icon">${w.icon}</span>
+          <span>${w.zh}</span>
+          <span class="spell-ipa-hint">${w.ipa}</span>
+          <button onclick="speakText('${escapedWord}')" style="background:none;border:none;cursor:pointer;font-size:1rem;" title="聽發音提示">🔊</button>
+        </div>
+        <input type="text" class="blank-input" data-ans="${w.en}" placeholder="輸入英文拼字" autocomplete="off" spellcheck="false">
+      `;
+      spellEl.appendChild(row);
+    });
+
+    document.getElementById('dailyScoreBanner').style.display = 'none';
+
+    // 渲染任務 B：3 題快問快答選擇題（加入單字圖案）
+    const quizEl = document.getElementById('dailyQuizContainer');
+    quizEl.innerHTML = '';
+    const qIndices = [0, 2, 4];
+    qIndices.forEach((wIdx, qNum) => {
+      const target = mission.words[wIdx];
+      const distractors = mission.words.filter((_, i) => i !== wIdx).slice(0, 2);
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      const qDiv = document.createElement('div');
+      qDiv.className = 'quiz-item';
+      const promptText = qNum === 0
+        ? `Q1. 音標 <strong>${target.ipa}</strong> 是哪一個單字？`
+        : qNum === 1
+        ? `Q2. <span style="font-size:1.3rem;">${target.icon}</span>「<strong>${target.zh}</strong>」的英文單字是？`
+        : `Q3. 單字 <strong>${target.en}</strong> 對應哪一個圖案與意思？`;
+
+      let optsHtml = '';
+      options.forEach(opt => {
+        const label = qNum === 2 ? `${opt.icon} ${opt.zh}` : `${opt.icon} ${opt.en}`;
+        const isRight = opt.en === target.en;
+        const msg = isRight
+          ? `🎉 答對了！${target.icon} ${target.en} ${target.ipa} 就是「${target.zh}」！`
+          : `再想想看喔！${opt.icon} ${opt.en} ${opt.ipa} 是「${opt.zh}」。`;
+        optsHtml += `<button class="quiz-btn" onclick="checkQuizBtn(this, ${isRight}, '${msg.replace(/'/g, "\'")}')">${label}</button>`;
+      });
+
+      qDiv.innerHTML = `
+        <p>${promptText}</p>
+        <div class="quiz-options">${optsHtml}</div>
+        <div class="feedback"></div>
+      `;
+      quizEl.appendChild(qDiv);
+    });
+
+    renderNavAndStamps();
+  }
+
+  function gradeDailySpelling() {
+    const inputs = document.querySelectorAll('#spellTasksContainer .blank-input');
+    let correct = 0;
+    inputs.forEach(inp => {
+      const ans = inp.dataset.ans;
+      const val = inp.value.trim();
+      inp.classList.remove('is-correct', 'is-wrong');
+      if (val === ans) {
+        inp.classList.add('is-correct');
+        correct++;
+      } else {
+        inp.classList.add('is-wrong');
+      }
+    });
+
+    const banner = document.getElementById('dailyScoreBanner');
+    banner.style.display = 'block';
+    if (correct === inputs.length) {
+      banner.style.background = '#d4edda';
+      banner.style.color = '#155724';
+      banner.textContent = `🎉 太棒了！Day ${currentDay} 全部 5 個單字拼寫 100 分過關，成功獲得 1 顆任務金星 ⭐！`;
+      if (!earnedDays.includes(currentDay)) {
+        earnedDays.push(currentDay);
+        earnedDays.sort((a, b) => a - b);
+        saveStars();
+        renderNavAndStamps();
+      }
+    } else {
+      banner.style.background = '#fff3cd';
+      banner.style.color = '#856404';
+      banner.textContent = `💪 答對 ${correct} / ${inputs.length} 題！紅框的單字再看一次音標修正，全對就能拿到星星喔！`;
+    }
+  }
+
+  function peekDailyAnswers() {
+    document.querySelectorAll('#spellTasksContainer .blank-input').forEach(inp => {
+      inp.value = inp.dataset.ans;
+      inp.classList.remove('is-wrong');
+      inp.classList.add('is-correct');
+    });
+    const banner = document.getElementById('dailyScoreBanner');
+    banner.style.display = 'block';
+    banner.style.background = '#e8daef';
+    banner.style.color = '#4a235a';
+    banner.textContent = '👀 已顯示今日標準拼法！記熟後按「清空重寫」自己拼一次就能集星囉！';
+  }
+
+  function clearDailyInputs() {
+    document.querySelectorAll('#spellTasksContainer .blank-input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('is-correct', 'is-wrong');
+    });
+    document.getElementById('dailyScoreBanner').style.display = 'none';
+  }
+
+  function checkQuizBtn(btn, isCorrect, msg) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = parent.nextElementSibling;
+    fb.textContent = msg;
+    fb.style.color = isCorrect ? '#155724' : '#721c24';
+  }
+
+  function resetAllStamps() {
+    if (confirm('確定要清空所有集點星星紀錄，重新開始挑戰嗎？')) {
+      earnedDays = [];
+      saveStars();
+      renderNavAndStamps();
+    }
+  }
+
+  // 初始化第一天任務
+  selectDay(1);
+</script>
+
+</body>
+</html>
